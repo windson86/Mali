@@ -1,5 +1,5 @@
 /* Small, accessible in-game feedback form. Hidden when gameplay modal is open. */
-#ml-feedback-open{position:fixed;z-index:35;top:133px;right:10px;border:2px solid #353037;background:#fff7e6;color:#353037;padding:7px 10px;border-radius:12px;font-weight:800;font-size:12px;box-shadow:2px 3px 0 #353037;cursor:pointer}
+#ml-feedback-open{position:static;border:2px solid #353037;background:#fff7e6;color:#353037;padding:7px 10px;border-radius:12px;font-weight:800;font-size:12px;box-shadow:2px 3px 0 #353037;cursor:pointer}
 #ml-feedback-cover[hidden]{display:none}
 #ml-feedback-cover{position:fixed;z-index:2000;inset:0;background:#161e22bf;display:grid;place-items:center;padding:12px}
 .ml-feedback-panel{width:min(100%,460px);max-height:90dvh;overflow-y:auto;border:3px solid #353037;border-radius:16px;background:#fff9ed;color:#353037;padding:18px;box-shadow:4px 5px 0 #181818}
@@ -14,4 +14,4 @@
 .ml-feedback-note{color:#5b615b;font-size:12px;line-height:1.45;margin:12px 0}
 #ml-feedback-status{min-height:22px;font-size:13px;font-weight:700}
 body:has(#overlay:not([hidden])) #ml-feedback-open{display:none!important}
-@media(max-width:450px){#ml-feedback-open{top:112px;right:8px;padding:5px 7px;font-size:11px}}
+@media(max-width:450px){#ml-feedback-open{padding:5px 7px;font-size:11px}}

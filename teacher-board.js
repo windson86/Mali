@@ -8,7 +8,7 @@
   const SKIP_KEY='mali-teacher-skip-until-v1';
   const POINTS={color:5,route:10,help:30};
   let nickname='',uid='',db=null,database=null,ready=false,flushing=false,open=false;
-  let pending=[],period='week',profiles={},credits={},error='';
+  let pending=[],period='all',profiles={},credits={},error='';
   try{nickname=localStorage.getItem(NICK_KEY)||'';}catch(_){}
   try{
     const prev=JSON.parse(localStorage.getItem(QUEUE_KEY)||'[]');
@@ -25,7 +25,7 @@
   cover.innerHTML='<section id="ml-teachers-dialog" class="ml-teachers-card" role="dialog" aria-modal="true" aria-label="Mali’s Teachers">'+
     '<div class="ml-teachers-head"><strong>🏆 Mali’s Teachers</strong><button type="button" data-t-action="close" aria-label="Close">✕</button></div>'+
     '<div id="ml-teachers-content"></div></section>';
-  document.body.appendChild(button);document.body.appendChild(cover);
+  (document.getElementById('ml-top-actions')||document.body).appendChild(button);document.body.appendChild(cover);
   button.addEventListener('click',()=>show());
   cover.addEventListener('click',e=>{if(e.target===cover)hide();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open)hide();});
@@ -49,9 +49,9 @@
     const rows=makeRows(period);
     const yours=rows.findIndex(r=>r.uid===uid);
     dst.innerHTML='<p class="ml-t-note">Hello, <b>'+esc(nickname)+'</b>! Points are awarded for lessons successfully uploaded to Firebase.</p>'+
-      '<div class="ml-t-tabs"><button type="button" data-t-period="week" aria-pressed="'+(period==='week')+'">Week</button>'+
-      '<button type="button" data-t-period="month" aria-pressed="'+(period==='month')+'">Month</button>'+
-      '<button type="button" data-t-period="all" aria-pressed="'+(period==='all')+'">All time</button></div>'+
+      '<div class="ml-t-tabs" role="group" aria-label="Ranking period"><button type="button" data-t-period="all" aria-pressed="'+(period==='all')+'">All time</button>'+
+      '<button type="button" data-t-period="week" aria-pressed="'+(period==='week')+'">Week</button>'+
+      '<button type="button" data-t-period="month" aria-pressed="'+(period==='month')+'">Month</button></div>'+
       (rows.length?'<ol class="ml-t-ranking">'+rows.slice(0,50).map((r,i)=>
           '<li><span class="ml-t-rank">'+(i+1)+'.</span><span>'+esc(r.nick)+(r.uid===uid?' (you)':'')+'</span><strong>'+r.xp+' XP</strong></li>').join('')+'</ol>'
         :'<p>No verified lessons for this period yet.</p>')+

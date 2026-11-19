@@ -23,7 +23,7 @@
     '<p class="ml-feedback-note">Do not include your name, email, phone number or other private details. Only the owner can read your message. Up to 3 reports per day; no reply is sent automatically.</p>'+
     '<button class="ml-feedback-submit" id="ml-feedback-submit" type="submit">Send report</button></form>'+
     '<p id="ml-feedback-status" aria-live="polite" role="status"></p></section>';
-  document.body.append(launcher,cover);
+  (document.getElementById('ml-top-actions')||document.body).appendChild(launcher);document.body.appendChild(cover);
   const form=cover.querySelector('#ml-feedback-form');
   const status=cover.querySelector('#ml-feedback-status');
   const submit=cover.querySelector('#ml-feedback-submit');
