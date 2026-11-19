@@ -40,7 +40,7 @@
         '<form id="ml-teachers-form"><label for="ml-teachers-nick">Nickname (3–20 characters)</label>'+
         '<input id="ml-teachers-nick" name="nickname" maxlength="20" autocomplete="nickname" value="'+esc(nickname)+'" required>'+
         '<p class="ml-t-note">Letters, numbers, _ and -. No email or real name. Nicknames do not have to be unique.</p>'+ 
-        '<p class="ml-t-note">For private administration we estimate your country from your internet connection. We do not save your full IP address in Mali. Only the site owner can read country and active-time statistics. Active time is estimated only while this page is visible and you interact with Mali; tracking pauses after 2 minutes without input.</p>'+
+        '<p class="ml-t-note">For private administration we estimate your country from your internet connection. We do not save your full IP address in Mali. Only the site owner can read other players’ private country and active-time statistics. A country-based flag and local weather are used in the room. <a href="./privacy.html" target="_blank" rel="noopener">Privacy notice</a>. Active time is estimated only while this page is visible and you interact with Mali; tracking pauses after 2 minutes without input.</p>'+
         '<button type="submit" class="ml-t-primary">Save nickname</button> '+
         '<button type="button" data-t-action="skip">Not now</button></form>'+
         '<p class="ml-t-note" role="status">'+esc(localMessage())+'</p>';
