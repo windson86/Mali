@@ -38,6 +38,61 @@ body{margin:0}button{font:inherit}#game{position:relative;height:100dvh;min-heig
 #notifications{margin:0;border:2px solid #353037;border-radius:12px;background:#fff6d5;font-size:13px;font-weight:800;padding:7px 10px;cursor:pointer;box-shadow:2px 3px 0 #353037}
 @media(max-width:640px){.top-actions{gap:5px}.top-actions button{min-height:30px}}
 @media(max-width:450px){#notifications{font-size:11px;padding:5px 7px}}
+/* Responsive room, sleeping puppy and weather window. */
+#game{--pup-size:clamp(150px,min(24vw,34vh),320px)}
+#dog{width:var(--pup-size)}
+.bubble{top:calc(64% - var(--pup-size)*.53)}
+#sleeping-pup,#sleep-letters{visibility:hidden}
+#game[data-sleeping="true"] #sleeping-pup,#game[data-sleeping="true"] #sleep-letters{visibility:visible}
+#game[data-sleeping="true"] #dog,#game[data-sleeping="true"] #bubble{visibility:hidden}
+#sleep-letters{position:absolute;top:-10%;right:9%;display:flex;align-items:flex-end;gap:2px;pointer-events:none;color:#536a83;font-weight:1000;font-size:clamp(13px,2vw,25px);text-shadow:1px 1px #fff}
+#sleep-letters span{display:inline-block;animation:float-zzz 2.4s ease-in-out infinite alternate}
+#sleep-letters span:nth-child(2){animation-delay:.25s;font-size:1.15em}
+#sleep-letters span:nth-child(3){animation-delay:.5s;font-size:1.35em}
+@keyframes float-zzz{from{translate:0 3px;opacity:.5}to{translate:0 -8px;opacity:1}}
+#wake-notice{position:absolute;z-index:25;left:50%;top:48%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - 36px);border:3px solid #353037;border-radius:18px;background:#fff3ce;padding:14px 20px;box-shadow:4px 5px #353037;text-align:center;font-size:clamp(15px,2.1vw,22px);font-weight:900;pointer-events:none}
+#wake-notice[hidden]{display:none}
+.wall-decoration{overflow:visible;background:none;border:0;box-shadow:none;z-index:2}
+.wall-decoration:before,.wall-decoration:after{content:none}
+.window-view{position:relative;width:100%;height:100%;overflow:hidden;border:4px solid #353037;border-radius:13px;background:#bde3f5;box-shadow:6px 6px #c8ddd0}
+.window-view:before{content:"";position:absolute;left:-12%;bottom:-30%;width:125%;height:53%;border-radius:50%;background:#96c8a0;z-index:1}
+.window-view:after{content:"";position:absolute;top:0;left:50%;height:100%;border-left:3px solid #353037;z-index:5}
+.window-view[data-weather="cloud"],.window-view[data-weather="rain"],.window-view[data-weather="storm"],.window-view[data-weather="snow"],.window-view[data-weather="fog"]{background:#9fb8c6}
+.window-view[data-day="0"]{background:#233657}
+.window-view[data-day="0"]:before{background:#46695c}
+.weather-orb{position:absolute;top:10%;left:12%;width:24%;aspect-ratio:1;border-radius:50%;background:#ffdf76;box-shadow:0 0 9px #ffe4a9;opacity:0}
+.window-view[data-weather="clear"] .weather-orb,.window-view[data-weather="partly"] .weather-orb{opacity:1}
+.window-view[data-day="0"] .weather-orb{background:#f5efcf;box-shadow:inset 5px -3px #a9bad0}
+.weather-cloud{position:absolute;top:32%;left:40%;width:54%;height:19%;border-radius:30px;background:#f5f8fb;opacity:0;animation:cloud-drift 8s ease-in-out infinite alternate}
+.weather-cloud:before,.weather-cloud:after{content:"";position:absolute;border-radius:50%;background:inherit;width:42%;height:185%;bottom:20%;left:13%}
+.weather-cloud:after{left:45%;height:215%}
+.window-view:is([data-weather="partly"],[data-weather="cloud"],[data-weather="rain"],[data-weather="storm"],[data-weather="snow"],[data-weather="fog"]) .weather-cloud{opacity:.9}
+.window-view[data-weather="storm"] .weather-cloud{background:#576477}
+@keyframes cloud-drift{to{translate:-18% 0}}
+.weather-drops{position:absolute;inset:28% 0 4%;z-index:3;overflow:hidden;opacity:0}
+.weather-drops span{position:absolute;top:-16%;left:var(--x);height:12px;width:2px;border-radius:99px;background:#daefff;animation:fall 1s linear infinite;animation-delay:var(--d);transform:rotate(12deg)}
+.window-view:is([data-weather="rain"],[data-weather="storm"],[data-weather="snow"]) .weather-drops{opacity:1}
+.window-view[data-weather="snow"] .weather-drops span{height:5px;width:5px;background:white;animation-duration:3s}
+@keyframes fall{to{top:108%;translate:-7px 0}}
+.window-view[data-weather="fog"] .weather-drops{opacity:.7;background:repeating-linear-gradient(0deg,transparent 0 9px,#f6f7f5 10px 13px,transparent 14px 20px)}
+.window-view[data-weather="fog"] .weather-drops span{display:none}
+.weather-flash{position:absolute;inset:0;z-index:4;background:white;opacity:0;pointer-events:none}
+.window-view[data-weather="storm"] .weather-flash{animation:lightning 12s linear infinite}
+@keyframes lightning{0%,94%,100%{opacity:0}95%{opacity:.32}96%{opacity:0}}
+.weather-credit{display:block;margin-top:4px;text-align:center;font-size:9px;color:#52645f;text-decoration:none;line-height:1.2}
+.weather-credit:hover,.weather-credit:focus-visible{text-decoration:underline}
+@media(min-width:900px) and (min-height:650px){
+.wall-decoration{width:clamp(125px,min(15vw,20vh),190px);height:auto;aspect-ratio:1.22;top:21%;left:9%}
+#house{width:clamp(250px,min(28vw,36vh),350px);top:21%;right:8%}
+#bowl{width:clamp(95px,min(13vw,15vh),150px);height:auto;aspect-ratio:1.53;right:24%;top:60%}
+#ball{width:clamp(90px,min(12vw,14vh),140px);right:9%;top:60%}
+#walking{width:clamp(120px,min(16vw,20vh),200px);height:auto;aspect-ratio:1.57}
+#training{width:clamp(140px,min(19vw,23vh),235px);height:auto;aspect-ratio:1.57}
+.zone-label{font-size:clamp(11px,1.05vw,15px)}
+}
+@media(max-width:640px){#game{--pup-size:clamp(135px,min(39vw,27vh),165px)}.wall-decoration{top:25%}#house{top:25%;width:clamp(125px,39vw,154px)}#sleep-letters{top:-8%}.weather-credit{font-size:8px}}
+@media(max-width:360px){#game{--pup-size:clamp(120px,41vw,150px)}#house{width:132px}}
+@media(prefers-reduced-motion:reduce){#sleep-letters span,.weather-cloud,.weather-flash,.weather-drops span{animation:none!important}.weather-drops span{top:var(--x)}}
 </style>
 <link rel="stylesheet" href="./maze.css">
 <link rel="stylesheet" href="./teacher-board.css">
@@ -45,14 +100,15 @@ body{margin:0}button{font:inherit}#game{position:relative;height:100dvh;min-heig
 </head><body>
 <main id="game" aria-label="Mali interactive room">
 <header class="top"><div class="brand">MALI 🐾<small>MY LITTLE WORLD</small></div><div class="stat"><div class="small">🍗 Food <span id="foodN">75</span></div><div class="bar"><div id="foodB" class="fill"></div></div></div><div class="stat"><div class="small">⚡ Energy <span id="energyN">80</span></div><div class="bar"><div id="energyB" class="fill"></div></div></div><div class="stat"><div class="small">❤️ Happiness <span id="joyN">80</span></div><div class="bar"><div id="joyB" class="fill"></div></div></div><div class="day" id="day">DAY 1</div><div class="top-actions" id="ml-top-actions" role="group" aria-label="Game actions"><button type="button" id="notifications" title="Enable low-energy notifications">Enable alerts</button></div></header>
-<div class="wall-decoration" aria-hidden="true"></div>
-<button class="zone" id="house" aria-label="House – sleep" title="House / sleeping"><svg viewBox="0 0 220 200" aria-hidden="true"><path d="M12 91L111 12L210 91L198 106H22Z" fill="#d9946f" stroke="#353037" stroke-width="7" stroke-linejoin="round"/><rect x="33" y="91" width="157" height="98" rx="11" fill="#f3c78e" stroke="#353037" stroke-width="7"/><path d="M80 188V135Q80 105 111 105Q141 105 141 135V188" fill="#625452" stroke="#353037" stroke-width="7"/><rect x="68" y="55" width="88" height="26" rx="10" fill="#fff5ce" stroke="#353037" stroke-width="5"/><text x="112" y="73" text-anchor="middle" font-size="17" font-weight="1000" fill="#353037">MALI</text></svg><span class="zone-label">House 💤</span></button>
+<div class="wall-decoration"><div id="weather-window" class="window-view" role="img" aria-label="Weather unavailable" data-day="1" data-weather="unknown"><div class="weather-orb"></div><div class="weather-cloud"></div><div class="weather-drops" aria-hidden="true"><span style="--x:3%;--d:-0.00s"></span><span style="--x:14%;--d:-0.23s"></span><span style="--x:25%;--d:-0.46s"></span><span style="--x:36%;--d:-0.69s"></span><span style="--x:47%;--d:-0.92s"></span><span style="--x:58%;--d:-1.15s"></span><span style="--x:69%;--d:-1.38s"></span><span style="--x:80%;--d:-1.61s"></span><span style="--x:91%;--d:-1.84s"></span></div><div class="weather-flash"></div></div><a class="weather-credit" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Weather: Open-Meteo</a></div>
+<button class="zone" id="house" aria-label="House – sleep" title="House / sleeping"><svg viewBox="0 0 220 200" aria-hidden="true"><path d="M12 91L111 12L210 91L198 106H22Z" fill="#d9946f" stroke="#353037" stroke-width="7" stroke-linejoin="round"/><rect x="33" y="91" width="157" height="98" rx="11" fill="#f3c78e" stroke="#353037" stroke-width="7"/><path d="M80 188V135Q80 105 111 105Q141 105 141 135V188" fill="#625452" stroke="#353037" stroke-width="7"/><rect x="68" y="55" width="88" height="26" rx="10" fill="#fff5ce" stroke="#353037" stroke-width="5"/><text x="112" y="73" text-anchor="middle" font-size="17" font-weight="1000" fill="#353037">MALI</text><g id="sleeping-pup" stroke="#353037" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="111" cy="173" rx="27" ry="12" fill="#fff8e7"/><path d="M135 171q13-4 5-12" fill="none" stroke="#d6a173" stroke-width="5" stroke-linecap="round"/><ellipse cx="120" cy="179" rx="8" ry="4" fill="#fff8e7"/><path d="M89 157q-6-8-10 0t5 11" fill="#d6a173"/><ellipse cx="99" cy="160" rx="15" ry="13" fill="#fff8e7"/><path d="M108 150q10-8 10 4t-7 10" fill="#d6a173"/><path d="M91 160q3 4 6 0m5 0q3 4 6 0" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="165" rx="2.7" ry="2" fill="#353037" stroke="none"/></g></svg><span id="sleep-letters" aria-hidden="true"><span>Z</span><span>z</span><span>z</span></span><span class="zone-label">House 💤</span></button>
 <button class="zone" id="bowl" aria-label="Food bowl" title="Feed Mali"><svg viewBox="0 0 110 85" aria-hidden="true"><ellipse cx="55" cy="24" rx="46" ry="15" fill="#caa783" stroke="#353037" stroke-width="5"/><path d="M8 27L20 67Q56 87 90 67L102 27" fill="#80b6ce" stroke="#353037" stroke-width="5" stroke-linejoin="round"/><ellipse cx="55" cy="27" rx="45" ry="13" fill="#d4a47e" stroke="#353037" stroke-width="4"/><circle cx="42" cy="24" r="7" fill="#8b6038"/><circle cx="62" cy="28" r="6" fill="#8b6038"/><circle cx="70" cy="21" r="5" fill="#8b6038"/><path d="M39 53Q55 60 71 53" fill="none" stroke="#fff7e9" stroke-width="5" stroke-linecap="round"/></svg><span class="zone-label">Food 🍖</span></button>
 <button class="zone" id="ball" aria-label="Ball for learning colors" title="Play and colors"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="49" r="42" fill="#e97f7e" stroke="#353037" stroke-width="6"/><path d="M22 14Q69 46 67 88" fill="none" stroke="#fff4dc" stroke-width="13"/><ellipse cx="36" cy="25" rx="12" ry="5" fill="#ffffff9d" transform="rotate(-34 36 25)"/></svg><span class="zone-label">Ball 🎾</span></button>
 <button class="zone" id="walking" aria-label="Walk on the grass" title="Walk"><svg viewBox="0 0 140 112" aria-hidden="true"><path d="M6 99Q14 44 34 82Q49 34 60 73Q81 22 92 72Q115 42 136 100Z" fill="#79bf76" stroke="#353037" stroke-width="4" stroke-linejoin="round"/><path d="M20 102L31 73M50 101L55 68M83 99L95 60M114 101L121 80" stroke="#3c7f49" stroke-width="3"/><g fill="#fff8e8" stroke="#353037" stroke-width="3"><path d="M24 58Q14 48 19 35Q29 26 35 41L38 51Q35 63 24 58Z"/><path d="M62 44Q52 36 58 23Q69 17 74 32L76 39Q73 50 62 44Z"/><path d="M100 65Q88 54 95 43Q108 38 111 54L111 62Q109 69 100 65Z"/></g></svg><span class="zone-label">Walk 👣</span></button>
 <button class="zone" id="training" aria-label="Maze and movement training" title="Find the ball in the maze"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M11 94H149" stroke="#353037" stroke-width="5" stroke-linecap="round"/><path d="M33 85L44 27L58 85Z" fill="#ecae69" stroke="#353037" stroke-width="5" stroke-linejoin="round"/><path d="M35 63H56" stroke="#fff9e4" stroke-width="7"/><path d="M96 85L110 24L126 85Z" fill="#ecae69" stroke="#353037" stroke-width="5" stroke-linejoin="round"/><path d="M100 62H121" stroke="#fff9e4" stroke-width="7"/><path d="M69 57L82 43L95 57M82 43V18" stroke="#353037" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="zone-label">Maze 🧩</span></button>
 <div id="dog" data-mood="happy" tabindex="0" role="button" aria-label="Pet Mali"><svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g id="tail"><path d="M172 150Q215 148 214 109" fill="none" stroke="#353037" stroke-width="20" stroke-linecap="round"/><path d="M172 150Q215 148 214 109" fill="none" stroke="#ca9367" stroke-width="12" stroke-linecap="round"/></g><ellipse cx="119" cy="153" rx="66" ry="54" fill="#fff8e7" stroke="#353037" stroke-width="5"/><ellipse cx="80" cy="197" rx="23" ry="14" fill="#fff8e7" stroke="#353037" stroke-width="4"/><ellipse cx="157" cy="197" rx="23" ry="14" fill="#fff8e7" stroke="#353037" stroke-width="4"/><path d="M65 73Q35 39 20 66Q8 98 47 119L75 92Z" fill="#d6a173" stroke="#353037" stroke-width="5"/><path d="M174 72Q208 40 221 68Q232 98 193 119L164 90Z" fill="#d6a173" stroke="#353037" stroke-width="5"/><ellipse cx="120" cy="86" rx="72" ry="70" fill="#fff8e7" stroke="#353037" stroke-width="5"/><path d="M53 62Q64 23 103 17L98 65Z" fill="#d6a173"/><path d="M137 18Q176 24 187 62L149 64Z" fill="#d6a173"/><g class="eye-open"><ellipse cx="94" cy="86" rx="8" ry="11" fill="#353037"/><ellipse cx="147" cy="86" rx="8" ry="11" fill="#353037"/><circle cx="97" cy="82" r="3" fill="white"/><circle cx="150" cy="82" r="3" fill="white"/></g><g class="eye-sleep" fill="none" stroke="#353037" stroke-width="4" stroke-linecap="round"><path d="M82 87Q94 101 106 87M135 87Q147 101 159 87"/></g><ellipse cx="75" cy="111" rx="10" ry="5" fill="#eaa7a5" opacity=".7"/><ellipse cx="167" cy="111" rx="10" ry="5" fill="#eaa7a5" opacity=".7"/><ellipse cx="120" cy="111" rx="8" ry="6" fill="#353037"/><path class="mouth" d="M110 122Q120 140 130 122" fill="none" stroke="#353037" stroke-width="4" stroke-linecap="round"/></svg></div>
 <div class="bubble" id="bubble">Woof! Welcome! 🐾</div><div class="info" id="info" aria-live="polite">Click an object to play.</div>
+<div id="wake-notice" role="status" aria-live="polite" hidden>💤 Wake Mali up first!</div>
 <div class="overlay" id="overlay" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close" id="close" aria-label="Close">✕</button><h2 id="modalTitle"></h2><div id="modalContent"></div></div></div>
 </main>
 <script src="./firebase-config.js"></script>
@@ -66,6 +122,7 @@ body{margin:0}button{font:inherit}#game{position:relative;height:100dvh;min-heig
 <script src="./navigation-brain.js"></script>
 <script src="./maze.js"></script>
 <script src="./notifications.js"></script>
+<script src="./window-weather.js"></script>
 <script>
 (()=>{
  const $=x=>document.getElementById(x), clamp=n=>Math.max(0,Math.min(100,n));
@@ -73,7 +130,7 @@ body{margin:0}button{font:inherit}#game{position:relative;height:100dvh;min-heig
  let saved=null;try{saved=JSON.parse(localStorage.getItem(key))}catch{}
  const now=Date.now();
  let s=saved&&Number.isFinite(saved.born)?saved:{born:now,last:now,food:75,energy:82,joy:76,xp:0,walks:0,lessons:0,sleep:false,fitness:50};
- let steps=0,closeTimer=null,modalType='';
+ let steps=0,closeTimer=null,wakeTimer=null,modalType='';
  const teacherName=()=>String(window.MaliTeachers?.nickname?.()||'Teacher');
  const escHtml=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function walkTarget(){const target=$('walkTarget');if(!target)return;const side=Math.random()<.5;target.style.left=(side?15+Math.random()*25:60+Math.random()*25)+'%';target.style.top=(24+Math.random()*37)+'%';target.style.background=['#ed6973','#f2c75b','#6c9be0','#77c88d','#b48fe0'][Math.floor(Math.random()*5)];target.setAttribute('aria-label','Step '+(steps+1)+' of 7');}
@@ -81,11 +138,12 @@ body{margin:0}button{font:inherit}#game{position:relative;height:100dvh;min-heig
  function persist(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
  function tick(){const t=Date.now();const h=Math.min(72,Math.max(0,(t-(s.last||t))/3600000));s.food=clamp(s.food-h*1.4);s.joy=clamp(s.joy-h*.8);s.energy=clamp(s.energy+h*(s.sleep?12:-1.1));s.last=t;persist();render();window.MaliAlerts?.check(s)}
  function calendarDay(born,now){const first=new Date(born),current=new Date(now);if(!Number.isFinite(first.getTime()))return 1;const a=Date.UTC(first.getFullYear(),first.getMonth(),first.getDate()),b=Date.UTC(current.getFullYear(),current.getMonth(),current.getDate());return Math.max(1,1+Math.round((b-a)/86400000))}
- function render(){for(const k of ['food','energy','joy']){$(k+'N').textContent=Math.round(s[k]);$(k+'B').style.width=clamp(s[k])+'%'}$('day').textContent='DAY '+calendarDay(s.born,Date.now());$('dog').dataset.mood=s.sleep?'sleep':s.food<22||s.energy<17?'sad':'happy'}
+ function render(){for(const k of ['food','energy','joy']){$(k+'N').textContent=Math.round(s[k]);$(k+'B').style.width=clamp(s[k])+'%'}$('day').textContent='DAY '+calendarDay(s.born,Date.now());$('dog').dataset.mood=s.sleep?'sleep':s.food<22||s.energy<17?'sad':'happy';$('game').dataset.sleeping=String(!!s.sleep);$('dog').tabIndex=s.sleep?-1:0;$('dog').setAttribute('aria-hidden',String(!!s.sleep));$('house').setAttribute('aria-label',s.sleep?'House – wake Mali':'House – sleep');$('house').title=s.sleep?'Wake Mali':'Put Mali to sleep'}
  function speak(t,info){$('bubble').textContent=t;$('info').textContent=info;clearTimeout(closeTimer);closeTimer=setTimeout(()=>{$('bubble').textContent=s.sleep?'Zzz…':'Woof! 🐾'},2300)}
+ function wakeRequired(){const notice=$('wake-notice');notice.hidden=false;clearTimeout(wakeTimer);wakeTimer=setTimeout(()=>{notice.hidden=true},3000)}
  function go(x,y,emotion='excited'){
    const room=$('game').getBoundingClientRect(),pup=$('dog').getBoundingClientRect();
-   const forbidden=['house','bowl','ball','walking','training'].map(id=>$(id).getBoundingClientRect());
+   const forbidden=['house','bowl','ball','walking','training'].map(id=>$(id).getBoundingClientRect());forbidden.push(document.querySelector('.wall-decoration').getBoundingClientRect(),document.querySelector('.top').getBoundingClientRect());
    const width=pup.width||160,height=pup.height||160,pad=8;
    function valid(px,py){
      const cx=room.left+room.width*px/100,cy=room.top+room.height*py/100;
@@ -96,20 +154,21 @@ body{margin:0}button{font:inherit}#game{position:relative;height:100dvh;min-heig
    const candidates=[[x,y]];
    for(let yy=55;yy<=88;yy+=3)for(let xx=12;xx<=88;xx+=3)candidates.push([xx,yy]);
    candidates.sort((a,b)=>(a[0]-x)**2+(a[1]-y)**2-(b[0]-x)**2-(b[1]-y)**2);
+   for(let yy=36;yy<=54;yy+=3)for(let xx=12;xx<=88;xx+=3)candidates.push([xx,yy]);
    const found=candidates.find(p=>valid(p[0],p[1]))||[45,75];
    [x,y]=found;s.dogX=x;s.dogY=y;
    $('dog').style.left=x+'%';$('dog').style.top=y+'%';
-   $('bubble').style.left=x+'%';$('bubble').style.top='calc('+y+'% - 118px)';
+   $('bubble').style.left=x+'%';$('bubble').style.top='calc('+y+'% - var(--pup-size)*.53)';
    $('dog').dataset.mood=emotion;persist();setTimeout(render,1100);
  }
  function open(type,title,html){modalType=type;$('modalTitle').textContent=title;$('modalContent').innerHTML=html;$('overlay').hidden=false;const teachers=$('ml-teachers-button');if(teachers)teachers.hidden=type==='maze'}
  function close(){$('overlay').hidden=true;modalType='';const teachers=$('ml-teachers-button');if(teachers)teachers.hidden=false}$('close').onclick=close;$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))close()});
- $('house').onclick=()=>{tick();go(76,53,s.sleep?'excited':'sleep');s.sleep=!s.sleep;s.energy=clamp(s.energy+(s.sleep?0:3));persist();render();speak(s.sleep?'Good night! 💤':'Good morning! ☀️',s.sleep?'Mali is sleeping and restoring energy.':'Mali woke up.')};
- $('bowl').onclick=()=>{tick();if(s.sleep){speak('Zzz…','Wake him up by clicking the house.');return}go(window.innerWidth<=640?29:49,window.innerWidth<=640?72:73);s.food=clamp(s.food+18);s.joy=clamp(s.joy+3);s.xp++;persist();render();speak('Yum! 🍖','Food increased. +1 XP.')};
- $('dog').onclick=()=>{tick();if(s.sleep){speak('Zzz…','Mali is sleeping.');return}s.joy=clamp(s.joy+5);persist();$('dog').dataset.mood='excited';speak('I love cuddles! ❤️','Happiness +5.');render()};$('dog').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('dog').click()}};
- $('ball').onclick=()=>{tick();if(s.sleep){speak('Zzz…','Wake Mali up first.');return}go(72,67);window.MaliColors.open({open,s,persist,render,speak});};
- $('walking').onclick=()=>{tick();if(s.sleep){speak('Zzz…','Wake Mali up first.');return}go(73,80);steps=0;open('walk','Walk with Mali',`<p>Tap the colored circles to help me move forward!</p><div id="walkStage"><div id="walkPuppy" aria-hidden="true">🐶</div><button type="button" id="walkTarget" aria-label="Step 1 of 7"></button></div><p id="walkStepCount"><strong>0 / 7</strong> steps</p>`);walkTarget()};
- $('training').onclick=()=>{tick();if(s.sleep){speak('Zzz…','Wake Mali up first.');return}go(34,77);window.MaliMaze.open({open,close,s,persist,render,speak});};
+ $('house').onclick=()=>{tick();s.sleep=!s.sleep;s.energy=clamp(s.energy+(s.sleep?0:3));clearTimeout(wakeTimer);$('wake-notice').hidden=true;persist();render();if(!s.sleep)go(55,65,'excited');speak(s.sleep?'Good night! 💤':'Good morning! ☀️',s.sleep?'Mali is sleeping and restoring energy.':'Mali woke up.')};
+ $('bowl').onclick=()=>{tick();if(s.sleep){wakeRequired();return}go(window.innerWidth<=640?29:49,window.innerWidth<=640?72:73);s.food=clamp(s.food+18);s.joy=clamp(s.joy+3);s.xp++;persist();render();speak('Yum! 🍖','Food increased. +1 XP.')};
+ $('dog').onclick=()=>{tick();if(s.sleep){wakeRequired();return}s.joy=clamp(s.joy+5);persist();$('dog').dataset.mood='excited';speak('I love cuddles! ❤️','Happiness +5.');render()};$('dog').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('dog').click()}};
+ $('ball').onclick=()=>{tick();if(s.sleep){wakeRequired();return}go(72,67);window.MaliColors.open({open,s,persist,render,speak});};
+ $('walking').onclick=()=>{tick();if(s.sleep){wakeRequired();return}go(73,80);steps=0;open('walk','Walk with Mali',`<p>Tap the colored circles to help me move forward!</p><div id="walkStage"><div id="walkPuppy" aria-hidden="true">🐶</div><button type="button" id="walkTarget" aria-label="Step 1 of 7"></button></div><p id="walkStepCount"><strong>0 / 7</strong> steps</p>`);walkTarget()};
+ $('training').onclick=()=>{tick();if(s.sleep){wakeRequired();return}go(34,77);window.MaliMaze.open({open,close,s,persist,render,speak});};
  $('modalContent').addEventListener('click',e=>{
  if(modalType.indexOf('colors-')===0)window.MaliColors.handleClick(e);
  if(modalType==='maze')window.MaliMaze.handleClick(e);
@@ -117,8 +176,8 @@ body{margin:0}button{font:inherit}#game{position:relative;height:100dvh;min-heig
  if(e.target.id==='walkFinish'&&modalType==='walk-done')close();
 
  });
- tick();go(s.dogX||45,s.dogY||75,'happy');setInterval(tick,60000);
- window.addEventListener('resize',()=>go(s.dogX||45,s.dogY||75,s.sleep?'sleep':'happy'));
+ tick();if(!s.sleep)go(s.dogX||45,s.dogY||75,'happy');setInterval(tick,60000);
+ window.addEventListener('resize',()=>{if(!s.sleep)go(s.dogX||45,s.dogY||75,'happy')});
  $('notifications').addEventListener('click',()=>void window.MaliAlerts?.enable(s));
  if(!('Notification' in window))$('notifications').hidden=true;
 })();
